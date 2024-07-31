@@ -9,6 +9,6 @@
 ***
 
 ### Documentation
-* [Installation](http://docs.hhvm.com/hhvm/)
+* [Installation]()
 
 ***
