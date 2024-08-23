@@ -1,14 +1,47 @@
-### Home
-Coming soon...
+# Usage
 
-### New flight
-Coming soon...
+This wiki page provides some information on the functionality of each page in Jetlog.
 
-### All flights
-Coming soon...
+## Home
 
-### Statistics
-Coming soon...
+The homepage of Jetlog displays some short stats at the top and a large world map. 
 
-### Settings
-Coming soon...
+The map can be panned and zoomed, and it shows all of your flights with dots for visited airports and lines for trajectories of flights. The way that lines and markers in the map are displayed can be customized in the [settings](https://github.com/pbogre/jetlog/wiki/Usage#settings).
+
+## New flight
+
+This page allows you to create a new flight. Note that the only required fields are the two airports and the (departure) date.
+
+Airport inputs will show suggestions once you start typing >2 letters.
+
+If you set the arrival time to a time that is lower to the departure time (this means that both of those values are specified), the arrival date will automatically be set to the departure date +1 day (unless you specified one yourself).
+
+The calculation of the flight duration and distance is handled automatically, but can be edited after creating the flight.
+
+## All flights
+
+This page shows a table with the data of your flights. By default, the latest 50 flights are shown, but this can be changed with the filters.
+
+Clicking on a flight will bring you to the single flight view, where you can see all information about a flight, as well as edit it or delete it.
+
+**When editing a flight's distance, remember that the value you input should be in kilometers**.
+
+## Statistics
+
+This page shows all the statistics for your flight. By default this shows statistics for *all* flights, but you can restrict these to a time frame using the filters.
+
+## Settings
+
+### Import
+
+Allows you to import flights. More details in the [importing page](https://github.com/pbogre/jetlog/wiki/Importing)
+
+### Export
+
+Allows you to export flights. More details in the [exporting page](https://github.com/pbogre/jetlog/wiki/Exporting)
+
+## Customization
+
+* **Frequency based marker**: When enabled, the airport markers in the world map will increase in size based on the number of visits.
+* **Frequency based line**: When enabled, the flight lines in the world map will increase in size based on the number of visits.
+* **Use metric units**: When enabled, display units using metric system. Note that even when disabled, you should still input all distance values using the metric system.
