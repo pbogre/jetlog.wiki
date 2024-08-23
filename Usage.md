@@ -38,7 +38,7 @@ Allows you to import flights. More details in the [importing page](https://githu
 
 Allows you to export flights. More details in the [exporting page](https://github.com/pbogre/jetlog/wiki/Exporting)
 
-## Customization
+### Customization
 
 * **Frequency based marker**: When enabled, the airport markers in the world map will increase in size based on the number of visits.
 * **Frequency based line**: When enabled, the flight lines in the world map will increase in size based on the number of visits.
