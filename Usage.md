@@ -36,7 +36,7 @@ Allows you to import flights. More details in the [importing page](https://githu
 
 ### Export
 
-Allows you to export flights. More details in the [exporting page](https://github.com/pbogre/jetlog/wiki/Exporting)
+Allows you to export flights.
 
 ### Customization
 
