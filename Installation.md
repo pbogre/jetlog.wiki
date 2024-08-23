@@ -3,7 +3,7 @@
 The available docker images have support for the following platforms: `linux/amd64`, `linux/arm64`. 
 
 ### Data path ownership
-If the docker container is **running as root* (which it does by default), then Jetlog will attempt to first change the data path's ownership to the specified user, and then run as that user with `gosu`. Note that the specified user is `PUID:PGID` (`1000:1000` by default). If Jetlog fails to set the data path's permission for some reason, it will inform you of that in the log and run as root.
+If the docker container is **running as root** (which it does by default), then Jetlog will attempt to first change the data path's ownership to the specified user, and then run as that user with `gosu`. Note that the specified user is `PUID:PGID` (`1000:1000` by default). If Jetlog fails to set the data path's permission for some reason, it will inform you of that in the log and run as root.
 
 Otherwise, if the docker container is **not running as root** (e.g. if you specified a `user` in your docker compose), then Jetlog will attempt to run using whatever that user is. This means that if you run the container with a user that doesn't have permission to the data path, Jetlog will fail to start. To fix this, run `sudo chown -R PUID:PGID /path/to/jetlog/volume` on your machine, changing `PUID:PGID` to represent whatever user the docker container was running as. Alternatively, you can change the user that the docker container is running as to the user that has ownership of the data path.
 
