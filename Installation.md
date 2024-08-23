@@ -1,32 +1,33 @@
-### Docker (recommended)
+## Docker
 
-Use the sample `docker-compose.yml` from the repo or make your own. 
-Make sure to add a volume from your data path to `/data`, and remember that the application in the container runs on port `3000`.
+The available docker images have support for the following platforms: `linux/amd64`, `linux/arm64`. 
 
-**Note**: Please make sure that the volume you are binding to the container has appropriate ownership, otherwise it won't start. 
-To do this, you can either create the folder to be used as volume before running the container for the first time, or let docker 
-create it first and then set its ownership manually by running `sudo chown -R 1000:1000 /path/to/volume/folder` (you can change
-`1000:1000` to whatever your user and group IDs are).
+### Data path ownership
+If the docker container is **running as root* (which it does by default), then Jetlog will attempt to first change the data path's ownership to the specified user, and then run as that user with `gosu`. Note that the specified user is `PUID:PGID` (`1000:1000` by default). If Jetlog fails to set the data path's permission for some reason, it will inform you of that in the log and run as root.
 
-**Non-stable releases**: You can pull the image with the `:experimental` tag to gain access to the latest features which have not been thoroughly tested yet.
+Otherwise, if the docker container is **not running as root** (e.g. if you specified a `user` in your docker compose), then Jetlog will attempt to run using whatever that user is. This means that if you run the container with a user that doesn't have permission to the data path, Jetlog will fail to start. To fix this, run `sudo chown -R PUID:PGID /path/to/jetlog/volume` on your machine, changing `PUID:PGID` to represent whatever user the docker container was running as. Alternatively, you can change the user that the docker container is running as to the user that has ownership of the data path.
 
-**Supported platforms**: `linux/amd64`, `linux/arm64`. 
+### Releases
 
-Below are some of the environment variables you can set in the Docker Compose.
+* `:latest` will contain tested features and a more stable experience
+* `:experimental` will contain features that were not thoroughly tested
+
+### Environment Variables
 
 | Name          | Default | Function            |
 |---------------|---------|---------------------|
-| `APP_PATH`    | `/app`  | App path            |
-| `DATA_PATH`   | `/data` | Data path           |
+| `JETLOG_PORT` | `3000`  | HTTP Port           |
 | `PGID`        | `1000`  | Group ID for Jetlog |
 | `PUID`        | `1000`  | User ID for Jetlog  |
-| `JETLOG_PORT` | `3000`  | HTTP Port           |
+| `APP_PATH`    | `/app`  | Container app path  |
+| `DATA_PATH`   | `/data` | Container data path |
 
-### Manual (development)
+## Manual
 
 1. Clone the repository and `cd` to it
 2. Install npm dependencies and build frontend
     ```
+    npm i --package-lock-only
     npm ci
     npm run build
     ```
@@ -38,6 +39,7 @@ Below are some of the environment variables you can set in the Docker Compose.
 4. Open the virtual shell and start the server
     ```
     pipenv shell
+    (jetlog) export DATA_PATH=/your/data/path
     (jetlog) python -m uvicorn main:app --app-dir server --host 0.0.0.0 --port 3000
     ```
 5. All done, you can open `http://localhost:3000` on your browser to view jetlog
