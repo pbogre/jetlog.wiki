@@ -1,5 +1,3 @@
-# Usage
-
 This wiki page provides some information on the functionality of each page in Jetlog.
 
 ## Home
