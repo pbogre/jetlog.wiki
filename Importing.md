@@ -26,6 +26,7 @@ The CSV should have some of the following columns (order doesn't matter)
 |`arrival_time`  |    |`HH:MM`|
 |`arrival_date`  |    |`YYYY-MM-DD`|
 |`seat`          |    |One of `window`,`middle`,`aisle`|
+|`ticket_class`  |    |One of `private`, `first`, `business`, `economy+`, `economy`|
 |`duration`      |    |Number of minutes (integer)|
 |`distance`      |    |Kilometers (!)|
 |`airplane`      |    |String|
