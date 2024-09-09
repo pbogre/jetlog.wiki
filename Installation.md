@@ -11,7 +11,7 @@ Otherwise, if the docker container is **not running as root** (e.g. if you speci
 
 * `:latest` will contain tested features and a more stable experience
 * `:experimental` will contain features that were not thoroughly tested
-* `:vx.x.x` will contain a specific version of the project. Example: `:v1.0.0`
+* `:x.x.x` will contain a specific version of the project. Example: `:1.0.0`
 
 ### Environment Variables
 
