@@ -54,13 +54,13 @@ country TEXT,
 continent TEXT,
 latitude FLOAT,
 longitude FLOAT);
-INSERT INTO _airports * SELECT icao, iata, type, name, municipality, region, country, continent, latitude, longitude FROM airports;
+INSERT INTO _airports SELECT icao, iata, type, name, municipality, region, country, continent, latitude, longitude FROM airports;
 DROP TABLE airports;
 ALTER TABLE _airports RENAME TO airports;
 VACUUM;
 ```
 
-After the commands above are executed, you will have an sqlite database with *all* airports. For reference, here's how many airports there are for each `type` (after removing those of type `heliport`, of which there are **a lot**):
+After the commands above are executed, you will have an sqlite database with *all* airports. For reference, here's how many airports there are for each `type` (after removing those of type `heliport` and `balloonport`):
 |`type`|`COUNT(type)`|
 |------|-------------|
 |closed|11901|
@@ -74,16 +74,61 @@ After the commands above are executed, you will have an sqlite database with *al
 I decided to remove all those with type `small_airport`, which are mostly private airports that the vast majority of Jetlog users won't need to look for. Since I noticed that those of type `closed` include large and small airports, I did a bit of a hacky trim but removing all airports with a digit in their icao code. So, here are the commands I used to trim it down to what Jetlog uses now.
 
 ```sql
-DELETE FROM airports WHERE type = "small_airport"
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%0%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%1%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%2%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%3%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%4%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%5%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%6%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%7%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%8%";
-DELETE FROM airports WHERE type = "closed" AND icao LIKE "%9%";
+CREATE TABLE trimmed_airports (
+icao TEXT,
+iata TEXT,
+type TEXT,
+name TEXT,
+municipality TEXT,
+region TEXT,
+country TEXT,
+continent TEXT,
+latitude FLOAT,
+longitude FLOAT);
+INSERT INTO trimmed_airports SELECT * FROM airports;
+DELETE FROM trimmed_airports WHERE type = "small_airport";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%0%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%1%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%2%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%3%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%4%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%5%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%6%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%7%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%8%";
+DELETE FROM trimmed_airports WHERE type = "closed" AND icao LIKE "%9%";
+DELETE FROM trimmed_airports WHERE type = "heliport" OR type = "balloonport" OR type = "seaplane_base";
 VACUUM;
 ```
+
+This is where the trimming is complete. However, this database is now missing a few entries that were in a previous version of Jetlog's airports database. For backward compatibility reasons, we re-insert those rows into this database. For these steps, make sure you have downloaded the old version of Jetlog's airports (available [at this link](https://github.com/pbogre/jetlog/raw/591e58a921adcf84fc6f35bf657c1abe7bfe85dc/data/airports.db)), and rename it to `old_airports.db`.
+
+```sql
+ATTACH DATABASE "old_airports.db" AS old;
+INSERT INTO trimmed_airports
+       SELECT a.*
+       FROM airports a
+       JOIN (
+            SELECT o.icao
+            FROM old.airports o
+            LEFT JOIN trimmed_airports ta ON o.icao = ta.icao
+            WHERE ta.icao IS NULL
+       ) unmatched
+       ON a.icao = unmatched.icao;
+DETACH old;
+DROP TABLE airports;
+ALTER TABLE trimmed_airports RENAME TO airports;
+VACUUM;
+```
+
+This gives us the final updated version of `airports.db`, with the following number of entries:
+|`type`|`COUNT(type)`|
+|------|-------------|
+|closed|1202|
+|heliport|91|
+|large_airport|476|
+|medium_airport|4710|
+|seaplane_base|24|
+|small_airport|2554|
+
+Note that the steps we just completed only re-insert rows with ICAO codes that are (1) missing from `trimmed_airports` and (2) available in `airports`. This means that for those airports that are missing from both `trimmed_airports` and `airports`, will also be missing from the final database. Of these, there are `247` at the time of writing.
