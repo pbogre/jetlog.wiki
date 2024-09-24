@@ -54,7 +54,7 @@ country TEXT,
 continent TEXT,
 latitude FLOAT,
 longitude FLOAT);
-INSERT INTO _airports (icao, iata, type, name, municipality, region, country, continent, latitude, longitude) SELECT icao, iata, type, name, municipality, region, country, continent, latitude, longitude FROM airports;
+INSERT INTO _airports * SELECT icao, iata, type, name, municipality, region, country, continent, latitude, longitude FROM airports;
 DROP TABLE airports;
 ALTER TABLE _airports RENAME TO airports;
 VACUUM;
