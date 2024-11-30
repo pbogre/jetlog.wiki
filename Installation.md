@@ -18,6 +18,8 @@ Otherwise, if the docker container is **not running as root** (e.g. if you speci
 | Name          | Default | Function            |
 |---------------|---------|---------------------|
 | `JETLOG_PORT` | `3000`  | HTTP Port           |
+| `SECRET_KEY`  | Required | JWT Secret used for authentication |
+| `TOKEN_DURATION`| `7`     | Time in days before JWT token expires |
 | `PGID`        | `1000`  | Group ID for Jetlog |
 | `PUID`        | `1000`  | User ID for Jetlog  |
 | `APP_PATH`    | `/app`  | Container app path  |
@@ -40,7 +42,6 @@ Otherwise, if the docker container is **not running as root** (e.g. if you speci
 4. Open the virtual shell and start the server
     ```
     pipenv shell
-    (jetlog) export DATA_PATH=/your/data/path
-    (jetlog) python -m uvicorn main:app --app-dir server --host 0.0.0.0 --port 3000
+    (jetlog) DATA_PATH=/your/data/path SECRET_KEY=abcdef python -m uvicorn main:app --app-dir server --host 0.0.0.0 --port 3000
     ```
 5. All done, you can open `http://localhost:3000` on your browser to view jetlog
