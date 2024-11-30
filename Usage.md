@@ -38,13 +38,13 @@ Allows you to import flights. More details in the [importing page](https://githu
 
 Allows you to export flights for **your user only**, even if you are an admin. This means that each user is responsible for their own data.
 
-## Your User
+### Your User
 
 View basic data about your user. You may edit your username and/or password, or log out. 
 
 > Note: editing your username will force you to log out
 
-# User Management (admins only)
+### User Management (admins only)
 
 Lets you view and edit data for all other users, including administrators.
 
