@@ -25,9 +25,10 @@ Otherwise, if the docker container is **not running as root** (e.g. if you speci
 | `APP_PATH`    | `/app`  | Container app path  |
 | `DATA_PATH`   | `/data` | Container data path |
 
-> Note: to generate a good `SECRET_KEY`, you can use the following command:
-> ```
+> Note: to generate a good `SECRET_KEY`, you can use one of the following commands:
+> ```bash
 > openssl rand -base64 64 | tr -d '\n'
+> node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 > ```
 
 ## Manual
