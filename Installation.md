@@ -50,4 +50,5 @@ Otherwise, if the docker container is **not running as root** (e.g. if you speci
     pipenv shell
     (jetlog) DATA_PATH=/your/data/path SECRET_KEY=abcdef python -m uvicorn main:app --app-dir server --host 0.0.0.0 --port 3000
     ```
+    Alternatively, you can use the `npm run watch` command to watch and update on live frontend changes, and then run the backend server on a separate shell with the last part of the previous command.
 5. All done, you can open `http://localhost:3000` on your browser to view jetlog
