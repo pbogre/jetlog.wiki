@@ -10,6 +10,8 @@ The map can be panned and zoomed, and it shows all of your flights with dots for
 
 This page allows you to create a new flight. Note that the only required fields are the two airports and the (departure) date.
 
+You can attempt to automatically fetch the flight's origin and destination airport by typing the flight number in its respective field and pressing the "Fetch" button.
+
 Airport inputs will show suggestions once you start typing >2 letters.
 
 If you set the arrival time to a time that is lower to the departure time (this means that both of those values are specified), the arrival date will automatically be set to the departure date +1 day (unless you specified one yourself).
