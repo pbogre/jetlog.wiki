@@ -132,3 +132,35 @@ This gives us the final updated version of `airports.db`, with the following num
 |small_airport|2554|
 
 Note that the steps we just completed only re-insert rows with ICAO codes that are (1) missing from `trimmed_airports` and (2) available in `airports`. This means that for those airports that are missing from both `trimmed_airports` and `airports`, will also be missing from the final database. Of these, there are `247` at the time of writing.
+
+## Setting timezones
+
+This script uses the `timezonefinder` python module to get every airport's timezone based on its coordinates.
+
+```py
+import sqlite3
+from timezonefinder import TimezoneFinder
+
+tf = TimezoneFinder()
+
+# open db
+con = sqlite3.connect("./data/airports.db")
+cur = con.cursor()
+cur.execute("SELECT icao, latitude, longitude FROM airports;")
+res = cur.fetchall()
+
+# for each airport
+for r in res:
+    icao = r[0]
+    lat = r[1]
+    lon = r[2]
+
+    # get tz
+    tz = tf.timezone_at(lat=lat, lng=lon)
+    assert type(tz) == str
+
+    # set tz in database
+    cur.execute("UPDATE airports SET timezone = ? WHERE icao=?;", [tz, icao])
+    cur.fetchone()
+    con.commit()
+```
