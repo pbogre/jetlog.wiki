@@ -55,3 +55,4 @@ Lets you view and edit data for all other users, including administrators.
 * **Frequency based marker**: When enabled, the airport markers in the world map will increase in size based on the number of visits.
 * **Frequency based line**: When enabled, the flight lines in the world map will increase in size based on the number of visits.
 * **Use metric units**: When enabled, display units using metric system. Note that even when disabled, you should still input all distance values using the metric system.
+* **Use airport timezones for duration**: When enabled, the duration of a flight will be calculated taking the airports' timezones into account.
