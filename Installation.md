@@ -73,6 +73,7 @@ server {
 | `JETLOG_BASE_URL`| `/`  | Path prefix         |
 | `SECRET_KEY`  | Required | JWT Secret used for authentication |
 | `TOKEN_DURATION`| `7`     | Time in days before JWT token expires |
+| `AUTH_HEADER` |         | Authentication header for SSO/IAM solutions\* |
 | `PGID`        | `1000`  | Group ID for Jetlog |
 | `PUID`        | `1000`  | User ID for Jetlog  |
 | `APP_PATH`    | `/app`  | Container app path  |
@@ -83,6 +84,11 @@ server {
 > openssl rand -base64 64 | tr -d '\n'
 > node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 > ```
+
+> \* **DO NOT** use this variable unless you know what you're doing, as it can lead to
+> security risks. If you do know what you're doing, the value of this header should be 
+> the username of the user you want to log into.
+
 
 ## Manual
 
