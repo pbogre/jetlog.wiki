@@ -59,3 +59,7 @@ Lets you view and edit data for all other users, including administrators.
 * **Show visited countries**: When enabled, visited countries will be highlighted in all world maps. A visited country is one where you have been at an airport in that country which was not for a connection flight.
 * **Use metric units**: When enabled, display units using metric system. Note that even when disabled, you should still input all distance values using the metric system.
 * **Use airport timezones for duration**: When enabled, the duration of a flight will be calculated taking the airports' timezones into account.
+
+### Utilities
+
+* **Compute flight connections**: This utility will try to automatically set all the `connection` fields for your flights. If a flight has multiple possible connections, then that flight will be skipped (and you can manually update it in its page)
