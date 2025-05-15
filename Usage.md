@@ -16,6 +16,8 @@ Airport inputs will show suggestions once you start typing >2 letters.
 
 If you set the arrival time to a time that is lower to the departure time (this means that both of those values are specified), the arrival date will automatically be set to the departure date +1 day (unless you specified one yourself).
 
+You can attempt to set a flight's connection by pressing the "Fetch" button next to the "Connection" label. This will look for flights in between 1 day earlier and 2 days later than the departure date of the current flight, and whose origin airport is equal to the current flight's destination airport. Note that this means that you can only set a flight's connection once the connection flight exists.
+
 The calculation of the flight duration and distance is handled automatically, but can be edited after creating the flight.
 
 ## All flights
