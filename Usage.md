@@ -60,6 +60,7 @@ Lets you view and edit data for all other users, including administrators.
 * **Use metric units**: When enabled, display units using metric system. Note that even when disabled, you should still input all distance values using the metric system.
 * **Use airport timezones for duration**: When enabled, the duration of a flight will be calculated taking the airports' timezones into account.
 
-### Utilities
+### Utilities (automations)
 
 * **Compute flight connections**: This utility will try to automatically set all the `connection` fields for your flights. If a flight has multiple possible connections, then that flight will be skipped (and you can manually update it in its page)
+* **Fetch missing airlines**: This utility will go through all your flights which have a `flight_number` field but no airline, and attempt to fetch the airline using the flight number and the adsbdb API. If the flight number cannot be found by this (external) API, then the flight is skipped.
