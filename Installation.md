@@ -78,6 +78,7 @@ server {
 | `PUID`        | `1000`  | User ID for Jetlog  |
 | `APP_PATH`    | `/app`  | Container app path  |
 | `DATA_PATH`   | `/data` | Container data path |
+| `USE_IPV6`    | `false` | Set to `true` to bind Jetlog to `::` instead of `0.0.0.0` |
 
 > Note: to generate a good `SECRET_KEY`, you can use one of the following commands:
 > ```bash
