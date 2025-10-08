@@ -73,6 +73,7 @@ server {
 | `JETLOG_BASE_URL`| `/`  | Path prefix         |
 | `SECRET_KEY`  | Required | JWT Secret used for authentication |
 | `TOKEN_DURATION`| `7`     | Time in days before JWT token expires |
+| `ENABLE_EXTERNAL_APIS | `true` | Whether or not to enable the use of external APIs (see privacy notice) |
 | `AUTH_HEADER` |         | Authentication header for SSO/IAM solutions\* |
 | `PGID`        | `1000`  | Group ID for Jetlog |
 | `PUID`        | `1000`  | User ID for Jetlog  |
